@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alvo Marketing Digital – Diagnóstico Rápido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#0b0d10" />
+  <style>
+    :root{
+      --alvo-dark:#0b0d10;
+      --alvo-red:#ff1f3d;
+      --alvo-orange:#ff6a00;
+      --alvo-ink:#0f172a;
+    }
+    .hero-gradient{background:radial-gradient(1200px 400px at 20% -10%, rgba(255,106,0,.35), transparent 60%), radial-gradient(1000px 500px at 100% 0%, rgba(255,31,61,.45), transparent 50%), linear-gradient(135deg,#111827 0%,#0b0d10 100%)}
+    .brand-btn{ @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white; background: linear-gradient(90deg,var(--alvo-red), var(--alvo-orange)); box-shadow: 0 10px 30px -12px rgba(255,31,61,.6); }
+    .brand-btn:hover{ filter:brightness(1.05) }
+    .card{ @apply bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100 }
+    .required:after{content:" *"; color:var(--alvo-red)}
+    /* INPUTS: contraste alto e aparência consistente */
+    .field{ @apply w-full rounded-xl bg-white text-gray-900 placeholder-gray-400 ring-1 ring-gray-300 focus:ring-2 focus:ring-[color:var(--alvo-red)] focus:border-[color:var(--alvo-red)] outline-none px-4 py-3; }
+    /* CHIPS */
+    .chip{ @apply inline-flex items-center gap-2 px-3 py-2 rounded-full border text-sm cursor-pointer transition select-none bg-white text-gray-700 border-gray-300; }
+    .chip:hover{ @apply border-gray-500 }
+    .chip input{ display:none }
+    .chip.active{ @apply text-white border-transparent; background: linear-gradient(90deg,var(--alvo-red), var(--alvo-orange)); }
+  </style>
+</head>
+<body class="bg-[var(--alvo-dark)] text-gray-100">
+  <!-- HERO -->
+  <header class="hero-gradient relative overflow-hidden">
+    <div class="mx-auto max-w-5xl px-6 pt-10 pb-12">
+      <div class="flex items-center gap-4">
+        <img src="logo-alvo.png" alt="Alvo Marketing Digital" class="h-12 w-12 rounded-full ring-2 ring-white/10 object-cover" />
+        <div>
+          <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 text-white/90 text-xs">Rio Claro • Marketing de Performance</p>
+          <h1 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight">
+            Diagnóstico <span class="text-[var(--alvo-red)]">Rápido</span> de Marketing
+          </h1>
+          <p class="text-white/80 mt-1">Responda agora e receba um plano de ação inicial no WhatsApp. <span class="ml-2 inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-[#ffe1e7] text-[#7a1124]">100% gratuito</span></p>
+        </div>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-4 text-sm text-white/90">
+        <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">🚀 Estratégias sob medida</div>
+        <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">📊 Foco em resultados (CPL/ROAS)</div>
+        <div class="bg-white/5 backdrop-blur rounded-xl p-4 border border-white/10">🤝 Atendimento humano e próximo</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FORM -->
+  <main class="mx-auto max-w-4xl px-6 -mt-10 pb-24">
+    <section class="card">
+      <div class="mb-6 rounded-xl bg-rose-50 p-4 border border-rose-200 text-rose-900">
+        ⚡ Preencha abaixo. Após enviar, você será direcionado para a página de confirmação. Retornamos em até <b>1 hora útil</b> no WhatsApp.
+      </div>
+
+      <!-- Envio tradicional (sem AJAX) para evitar bloqueios -->
+      <form action="https://formspree.io/f/xwpnajed" method="POST" class="space-y-8">
+        <!-- redireciona após envio -->
+        <input type="hidden" name="_redirect" value="https://landing-alvo.vercel.app/thank-you.html" />
+
+        <!-- Dados básicos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="required block text-sm font-medium mb-1" for="nome">Seu nome</label>
+            <input id="nome" name="nome" type="text" required class="field" placeholder="Ex.: Ana Silva" />
+          </div>
+          <div>
+            <label class="required block text-sm font-medium mb-1" for="whats">WhatsApp</label>
+            <input id="whats" name="whatsapp" type="tel" inputmode="tel" required class="field" placeholder="(DDD) 9XXXX-XXXX" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium mb-1" for="instagram">Instagram (opcional)</label>
+            <input id="instagram" name="instagram" type="text" class="field" placeholder="@seudominio" />
+          </div>
+        </div>
+
+        <!-- #01 Nicho -->
+        <fieldset>
+          <legend class="required block text-sm font-semibold mb-2">Qual opção mais condiz com sua profissão/negócio hoje?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip"><input type="radio" name="nicho" value="Dentista"><span>Dentista</span></label>
+            <label class="chip"><input type="radio" name="nicho" value="Médico"><span>Médico</span></label>
+            <label class="chip"><input type="radio" name="nicho" value="Nutricionista"><span>Nutricionista</span></label>
+            <label class="chip"><input type="radio" name="nicho" value="Personal"><span>Personal</span></label>
+            <label class="chip"><input type="radio" name="nicho" value="Outra área"><span>Outra área</span></label>
+          </div>
+        </fieldset>
+
+        <!-- #02 Histórico marketing -->
+        <fieldset class="space-y-3">
+          <legend class="required block text-sm font-semibold">Você já investe ou investiu em marketing?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip"><input type="radio" name="historico_marketing" value="Já contratei agência"><span>Já contratei agência</span></label>
+            <label class="chip"><input type="radio" name="historico_marketing" value="Fiz por conta própria"><span>Fiz por conta própria</span></label>
+            <label class="chip"><input type="radio" name="historico_marketing" value="Estou com agência, mas insatisfeito(a)"><span>Estou com agência, mas insatisfeito(a)</span></label>
+            <label class="chip"><input type="radio" name="historico_marketing" value="Nunca investi"><span>Nunca investi</span></label>
+          </div>
+          <label class="block text-sm font-medium">O que deu certo? O que deu errado? <span class="text-gray-400">(opcional)</span></label>
+          <textarea name="observacoes_solucoes" rows="3" class="field" placeholder="Conte rapidamente os aprendizados"></textarea>
+        </fieldset>
+
+        <!-- #03 Descrição do negócio -->
+        <div>
+          <label class="required block text-sm font-medium mb-1" for="descricao">Descreva de forma clara e objetiva o seu negócio hoje</label>
+          <textarea id="descricao" name="descricao_negocio" rows="3" required class="field" placeholder="Ex.: Clínica odontológica focada em alinhadores invisíveis em Rio Claro (SP)"></textarea>
+        </div>
+
+        <!-- #04 Desafio -->
+        <fieldset>
+          <legend class="required block text-sm font-semibold mb-2">Qual o seu maior desafio em vendas hoje?</legend>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <label class="chip"><input type="radio" name="desafio" value="Não consigo gerar demanda"><span>Não consigo gerar demanda</span></label>
+            <label class="chip"><input type="radio" name="desafio" value="Gero demanda, mas de baixa qualidade"><span>Gero demanda, mas de baixa qualidade</span></label>
+            <label class="chip"><input type="radio" name="desafio" value="Não converto demanda em vendas"><span>Não converto demanda em vendas</span></label>
+            <label class="chip"><input type="radio" name="desafio" value="Não tenho processo de vendas"><span>Não tenho processo de vendas</span></label>
+          </div>
+        </fieldset>
+
+        <!-- #06 Faturamento -->
+        <fieldset>
+          <legend class="required block text-sm font-semibold mb-2">Qual o faturamento atual mensal da sua empresa?</legend>
+          <select name="faturamento" required class="field">
+            <option value="" disabled selected>Selecione uma faixa</option>
+            <option>Abaixo de R$ 30k / mês</option>
+            <option>De R$ 30k a 50k / mês</option>
+            <option>De R$ 50k a 100k / mês</option>
+            <option>De R$ 100k a 250k / mês</option>
+            <option>De R$ 250k a 500k / mês</option>
+            <option>Acima de R$ 500k / mês</option>
+          </select>
+        </fieldset>
+
+        <!-- #07 Investimento -->
+        <fieldset class="space-y-3">
+          <legend class="required block text-sm font-semibold">Quanto pretende investir no marketing da sua empresa?</legend>
+          <div class="flex flex-col gap-2">
+            <label class="chip"><input type="radio" name="investimento" value="Menos de R$ 3.500"><span>Menos de R$ 3.500,00</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="R$ 3.500 a R$ 5.000"><span>De R$ 3.500 à R$ 5.000</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="R$ 5.000 a R$ 10.000"><span>De R$ 5.000 à R$ 10.000</span></label>
+            <label class="chip"><input type="radio" name="investimento" value="Mais de R$ 10.000"><span>Mais de R$ 10.000</span></label>
+          </div>
+        </fieldset>
+
+        <!-- #08 Visão 60 dias -->
+        <fieldset>
+          <legend class="block text-sm font-semibold">O que você precisa ter conquistado em 60 dias para dizer que eu fiz um bom trabalho?</legend>
+          <textarea name="visao_60dias" rows="3" class="field" placeholder="Ex.: Aumentar em 40% os agendamentos, reduzir CPL, padronizar conteúdo, etc."></textarea>
+        </fieldset>
+
+        <!-- #09 Momento financeiro -->
+        <fieldset>
+          <legend class="block text-sm font-semibold">Momento financeiro</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="chip"><input type="radio" name="momento_financeiro" value="Em apuros"><span>Em apuros</span></label>
+            <label class="chip"><input type="radio" name="momento_financeiro" value="Bem mas travado"><span>Bem, mas travado</span></label>
+            <label class="chip"><input type="radio" name="momento_financeiro" value="Quer escalar"><span>Quer escalar</span></label>
+          </div>
+        </fieldset>
+
+        <!-- #10 Urgência -->
+        <fieldset>
+          <legend class="block text-sm font-semibold">Qual sua urgência em resolver seu problema em vendas?</legend>
+          <div class="flex flex-col gap-2">
+            <label class="chip"><input type="radio" name="urgencia" value="Alta prioridade"><span>Prioridade alta, preciso resolver o mais rápido possível</span></label>
+            <label class="chip"><input type="radio" name="urgencia" value="Importante"><span>É importante, mas tenho outros desafios tão relevantes quanto</span></label>
+            <label class="chip"><input type="radio" name="urgencia" value="Nao urgente"><span>Não é tão urgente</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Consentimento -->
+        <label class="flex items-start gap-3 text-sm">
+          <input type="checkbox" required class="mt-1" name="consent" />
+          <span>Autorizo contato por WhatsApp/Email para envio do diagnóstico e proposta.</span>
+        </label>
+
+        <!-- Botão -->
+        <div class="pt-2 flex items-center gap-4">
+          <button type="submit" class="brand-btn">Enviar diagnóstico</button>
+          <p class="text-xs text-gray-500">Tempo de preenchimento: ~2–3 minutos.</p>
+        </div>
+      </form>
+    </section>
+
+    <footer class="text-center text-xs text-gray-400 mt-8">
+      © <span id="year"></span> Alvo Marketing Digital • Rio Claro – SP • @alvo.md.digital
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const input = chip.querySelector('input');
+        if (input.type === 'radio') {
+          document.querySelectorAll('input[name="' + input.name + '"]').forEach(i => i.closest('.chip')?.classList.remove('active'))
+        }
+        input.checked = true;
+        chip.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
